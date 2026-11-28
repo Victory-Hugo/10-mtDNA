@@ -1,0 +1,47 @@
+{
+  "project_name": "mt_diversity",
+  "input_vcf": "/mnt/l/26-2026年4月3日临时项目/5-77SNP/data/本次研究_77.vcf.gz",
+  "sample_table": "/mnt/l/26-2026年4月3日临时项目/5-77SNP/meta/Final_Sample.tsv",
+  "sample_id_column": "ID",
+  "group_column": "Group",
+  "min_group_size": 20,
+  "contig_name": "chrM",
+  "sequence_length": 16569,
+  "output_dir": "/mnt/l/26-2026年4月3日临时项目/5-77SNP/output/本次研究/",
+  "tmp_dir": "/mnt/l/26-2026年4月3日临时项目/5-77SNP/data/tmp/本次研究/",
+  "meta_dir": "/mnt/l/26-2026年4月3日临时项目/5-77SNP/meta/本次研究/",
+  "log_dir": "/mnt/l/26-2026年4月3日临时项目/5-77SNP/logs/本次研究/",
+  "metrics": {
+    "within_groups": [
+      "pi",
+      "theta_w",
+      "tajima_d",
+      "haplotype_diversity"
+    ],
+    "between_groups": [
+      "dxy",
+      "hudson_fst"
+    ]
+  },
+  "windows": {
+    "enable": false,
+    "size": 500,
+    "step": 250
+  },
+  "resampling": {
+    "enable": true,
+    "sample_size_strategy": "resampling_downsample",
+    "resampling_downsample": 20,
+    "bootstrap_replicates": 1000,
+    "random_seed": 42,
+    "write_replicate_tables": true
+  },
+  "runtime": {
+    "python_bin": "/home/luolintao/miniconda3/envs/ScikitAllele/bin/python",
+    "n_threads": 16,
+    "overwrite_zarr": true,
+    "zarr_chunk_length": 2048,
+    "zarr_chunk_width": 256,
+    "alt_number": 8
+  }
+}
